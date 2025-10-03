@@ -1,0 +1,13 @@
+# Netlify redirects configuration
+# This file should be placed in the public folder or root directory
+
+# Redirect root to index.html
+/ /index.html 200
+
+# Handle SPA routing (if needed in the future)
+/login /pages/auth/login.html 200
+/signup /pages/auth/sign-up.html 200
+/sign-up /pages/auth/sign-up.html 200
+
+# Fallback for any unmatched routes
+/* /index.html 200

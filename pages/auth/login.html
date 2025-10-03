@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Aya Book</title>
+    <link rel="stylesheet" href="../../assets/css/font.css">
+    <link rel="stylesheet" href="../../assets/css/auth/sign-up.css">
+</head>
+<body>
+    <main class="signup-container">
+        <!-- Background Image -->
+        <div class="background-image">
+            <img draggable="false" src="../../assets/images/auth-background.jpg" alt="Background" class="bg-img">
+        </div>
+
+        <!-- Welcome Message -->
+        <div class="welcome-message">
+            <h1 class="welcome-title">CHÀO MỪNG BẠN ĐẾN VỚI AYA BOOK</h1>
+        </div>
+
+        <!-- Sign-up Form Card -->
+        <section class="signup-form-card">
+            <!-- Close Button -->
+            <button class="close-button" type="button" aria-label="Về trang chủ" onclick="window.location.href='../../index.html'">
+                <span class="close-icon"></span>
+            </button>
+            
+            <!-- Header -->
+            <header class="form-header">
+                <h1 class="form-title">Đăng nhập</h1>
+            </header>
+
+            <!-- Form -->
+            <form class="signup-form" action="#" method="POST">
+                <!-- Email Field -->
+                <div class="form-group">
+                    <div class="input-container">
+                        <input type="email" id="email" name="email" class="form-input" placeholder=" " required>
+                        <label for="email" class="field-label">Email</label>
+                        <img src="../../assets/images/email-icon.svg" alt="Email icon" class="input-icon email-icon" width="14" height="10">
+                    </div>
+                </div>
+
+                <!-- Password Field -->
+                <div class="form-group">
+                    <div class="input-container">
+                        <input type="password" id="password" name="password" class="form-input" placeholder=" " required>
+                        <label for="password" class="field-label">Mật khẩu</label>
+                        <img src="../../assets/images/lock-icon.svg" alt="Lock icon" class="input-icon password-icon" width="9.27" height="11.172">
+                    </div>
+                </div>
+
+                <!-- Remember Password & Forgot Password -->
+                <div class="terms-agreement">
+                    <div class="checkbox-row">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="remember" name="remember">
+                            <span class="checkmark"></span>
+                            <span class="terms-text">Nhớ mật khẩu</span>
+                        </label>
+                        <a href="#" class="forgot-password">Quên mật khẩu ? </a>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-button">
+                    Đăng nhập
+                </button>
+            </form>
+
+            <!-- Footer -->
+            <footer class="form-footer">
+                <p class="footer-text">Không nhớ tài khoản?</p>
+                <a href="sign-up.html" class="login-link">Đăng ký ngay</a>
+            </footer>
+        </section>
+    </main>
+
+    <script src="../../assets/js/auth/sign-up.js"></script>
+</body>
+</html>

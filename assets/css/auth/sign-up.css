@@ -1,0 +1,755 @@
+/* Reset và Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'HYWenHei 85W', sans-serif;
+    background: #000;
+    overflow: hidden;
+}
+
+/* Main Container */
+.signup-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+/* Background Image */
+.background-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Welcome Message */
+.welcome-message {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+}
+
+.welcome-title {
+    color: #008DDC;
+    font-size: 24px;
+    font-family: 'HYWenHei 85W', sans-serif;
+    font-weight: 400;
+    word-wrap: break-word;
+    margin: 0;
+}
+
+/* Sign-up Form Card */
+.signup-form-card {
+    width: 414px;
+    min-height: 390px;
+    position: relative;
+    z-index: 2;
+    background: rgba(217, 217, 217, 0.10);
+    box-shadow: -27.15px 27.15px 27.15px rgba(255, 255, 255, 0.10) inset;
+    border-radius: 4.56px;
+    border: 0.46px solid white;
+    backdrop-filter: blur(27.15px);
+    padding: 20px 70px 28px 70px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Form Header */
+.form-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.form-title {
+    color: #38DBFF;
+    font-size: 21.89px;
+    font-weight: 400;
+    font-family: 'HYWenHei 85W', sans-serif;
+}
+
+.close-button {
+    width: 40.128px;
+    height: 32.376px;
+    background: #38DBFF;
+    border: none;
+    border-top-left-radius: 3.42px;
+    border-bottom-right-radius: 3.42px;
+    cursor: pointer;
+    position: absolute;
+    right: 18px;
+    top: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.close-button:hover {
+    background: #2BC4E8;
+}
+
+.close-icon {
+    width: 29.19px;
+    height: 3.42px;
+    background: black;
+    transform: rotate(47deg);
+    position: relative;
+}
+
+.close-icon::after {
+    content: '';
+    position: absolute;
+    width: 29.19px;
+    height: 3.42px;
+    background: black;
+    transform: rotate(-94deg);
+    top: 0;
+    left: 0;
+}
+
+/* Form Styles */
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-group {
+    position: relative;
+}
+
+.field-label {
+    position: absolute;
+    left: 20px;
+    bottom: 10px;
+    color: black;
+    font-size: 16.87px;
+    font-weight: 400;
+    font-family: 'HYWenHei 85W', sans-serif;
+    z-index: 1;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.input-container {
+    position: relative;
+    width: 100%;
+    height: 29.18px;
+}
+
+.form-input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-bottom: 0.23px solid black;
+    background: transparent;
+    padding: 0 40px 8px 18px;
+    font-size: 16.87px;
+    font-family: 'HYWenHei 85W', sans-serif;
+    color: black;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+/* Ẩn icon mắt mặc định của trình duyệt */
+.form-input[type="password"]::-webkit-credentials-auto-fill-button,
+.form-input[type="password"]::-webkit-credentials-auto-fill-button:hover,
+.form-input[type="password"]::-webkit-credentials-auto-fill-button:active {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    position: absolute !important;
+    right: -9999px !important;
+}
+
+/* Ẩn icon show/hide password của các trình duyệt khác */
+.form-input[type="password"]::-ms-reveal,
+.form-input[type="password"]::-ms-clear {
+    display: none !important;
+}
+
+/* Firefox */
+.form-input[type="password"] {
+    -moz-appearance: textfield;
+}
+
+.form-input[type="password"]::-moz-textfield-decoration-container {
+    display: none !important;
+}
+
+.form-input:focus {
+    border-bottom-color: #38DBFF;
+}
+
+.form-input:focus + .field-label,
+.form-input:not(:placeholder-shown) + .field-label,
+.form-input:valid + .field-label {
+    bottom: 30px;
+    font-size: 12px;
+    color: #38DBFF;
+}
+/* Input Icons */
+.input-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.email-icon {
+    width: 14.136px;
+    height: 10.032px;
+}
+
+.password-icon {
+    width: 9.27px;
+    height: 11.172px;
+}
+
+.name-icon {
+    width: 10.488px;
+    height: 10.032px;
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: #38DBFF;
+    font-size: 12.08px;
+    font-weight: 400;
+    font-family: 'HYWenHei 85W', sans-serif;
+}
+
+.checkbox-container input[type="checkbox"] {
+    display: none;
+}
+
+.checkmark {
+    width: 12px;
+    height: 12px;
+    background: #FFFEFE;
+    border-radius: 0.46px;
+    margin-right: 8px;
+    position: relative;
+    transition: background-color 0.3s ease;
+}
+
+.checkbox-container input[type="checkbox"]:checked + .checkmark {
+    background: #38DBFF;
+}
+
+.checkbox-container input[type="checkbox"]:checked + .checkmark::after {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 1px;
+    width: 4px;
+    height: 7px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.terms-text {
+    flex: 1;
+}
+
+.forgot-password {
+    color: #38DBFF;
+    font-size: 12.08px;
+    font-weight: 400;
+    font-family: 'HYWenHei 85W', sans-serif;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.forgot-password:hover {
+    color: #2BC4E8;
+}
+
+/* Submit Button */
+.submit-button {
+    width: 100%;
+    height: 32px;
+    min-height: 32px;
+    background: linear-gradient(180deg, #38CAF8 0%, #FFDCDC 100%);
+    border: none;
+    border-radius: 4px;
+    color: black;
+    font-size: 18px;
+    font-weight: 400;
+    font-family: 'HYWenHei 85W', sans-serif;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(56, 202, 248, 0.3);
+}
+
+.submit-button:active {
+    transform: translateY(0);
+}
+
+/* Form Footer */
+.form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.footer-text {
+    color: #38DBFF;
+    font-size: 10.94px;
+    font-weight: 400;
+    font-family: 'HYWenHei 85W', sans-serif;
+}
+
+.login-link {
+    color: black;
+    font-size: 10.94px;
+    font-weight: 400;
+    font-family: 'HYWenHei 85W', sans-serif;
+    text-decoration: none;
+    background: rgba(217, 217, 217, 0.50);
+    padding: 5px 10px;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+    height: 32px;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-link:hover {
+    background: rgba(217, 217, 217, 0.70);
+    transform: scale(1.05);
+}
+
+/* Responsive Design */
+
+/* Large Screens (1025px and up) */
+@media (min-width: 1025px) {
+    .signup-form-card {
+        width: 450px;
+        min-height: 420px;
+        padding: 25px 80px 35px 80px;
+    }
+    
+    .welcome-title {
+        font-size: 28px;
+    }
+    
+    .form-title {
+        font-size: 24px;
+    }
+    
+    .form-input {
+        font-size: 18px;
+    }
+    
+    .field-label {
+        font-size: 18px;
+    }
+}
+
+/* Tablet Landscape (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .signup-form-card {
+        width: 400px;
+        min-height: 400px;
+        padding: 22px 60px 30px 60px;
+    }
+    
+    .welcome-title {
+        font-size: 22px;
+    }
+    
+    .form-title {
+        font-size: 20px;
+    }
+    
+    .form-input {
+        font-size: 16px;
+    }
+    
+    .field-label {
+        font-size: 16px;
+    }
+    
+    .submit-button {
+        height: 36px;
+        font-size: 16px;
+    }
+    
+    .checkbox-container {
+        font-size: 13px;
+    }
+    
+    .footer-text,
+    .login-link {
+        font-size: 12px;
+    }
+}
+
+/* Tablet Portrait (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    .signup-form-card {
+        width: 90%;
+        max-width: 380px;
+        min-height: 380px;
+        padding: 20px 50px 25px 50px;
+    }
+    
+    .welcome-title {
+        font-size: 20px;
+        top: 40px;
+    }
+    
+    .form-title {
+        font-size: 18px;
+    }
+    
+    .form-input {
+        font-size: 15px;
+        height: 32px;
+    }
+    
+    .input-container {
+        height: 32px;
+    }
+    
+    .field-label {
+        font-size: 15px;
+    }
+    
+    .submit-button {
+        height: 34px;
+        font-size: 16px;
+    }
+    
+    .checkbox-container {
+        font-size: 12px;
+    }
+    
+    .footer-text,
+    .login-link {
+        font-size: 11px;
+    }
+    
+    .form-footer {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+        margin-top: 15px;
+    }
+    
+    .login-link {
+        width: 100%;
+        height: 30px;
+        min-height: 30px;
+    }
+}
+
+/* Mobile Landscape (321px - 480px) */
+@media (min-width: 321px) and (max-width: 480px) {
+    .signup-form-card {
+        width: 95%;
+        max-width: 360px;
+        min-height: 360px;
+        padding: 18px 30px 22px 30px;
+    }
+    
+    .welcome-title {
+        font-size: 18px;
+        top: 30px;
+    }
+    
+    .form-title {
+        font-size: 16px;
+    }
+    
+    .form-input {
+        font-size: 14px;
+        height: 30px;
+        padding: 0 35px 6px 15px;
+    }
+    
+    .input-container {
+        height: 30px;
+    }
+    
+    .field-label {
+        font-size: 14px;
+        left: 15px;
+    }
+    
+    .form-input:focus + .field-label,
+    .form-input:not(:placeholder-shown) + .field-label,
+    .form-input:valid + .field-label {
+        bottom: 28px;
+        font-size: 11px;
+    }
+    
+    .submit-button {
+        height: 32px;
+        font-size: 15px;
+    }
+    
+    .checkbox-container {
+        font-size: 11px;
+    }
+    
+    .footer-text,
+    .login-link {
+        font-size: 10px;
+    }
+    
+    .form-footer {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+        margin-top: 12px;
+    }
+    
+    .login-link {
+        width: 100%;
+        height: 28px;
+        min-height: 28px;
+        padding: 4px 8px;
+    }
+    
+    .close-button {
+        width: 35px;
+        height: 28px;
+        right: 15px;
+        top: 8px;
+    }
+    
+    .close-icon {
+        width: 25px;
+        height: 3px;
+    }
+    
+    .close-icon::after {
+        width: 25px;
+        height: 3px;
+    }
+}
+
+/* Mobile Portrait (320px and below) */
+@media (max-width: 320px) {
+    .signup-form-card {
+        width: 98%;
+        max-width: 300px;
+        min-height: 340px;
+        padding: 15px 20px 20px 20px;
+    }
+    
+    .welcome-title {
+        font-size: 16px;
+        top: 25px;
+    }
+    
+    .form-title {
+        font-size: 15px;
+    }
+    
+    .form-input {
+        font-size: 13px;
+        height: 28px;
+        padding: 0 30px 5px 12px;
+    }
+    
+    .input-container {
+        height: 28px;
+    }
+    
+    .field-label {
+        font-size: 13px;
+        left: 12px;
+    }
+    
+    .form-input:focus + .field-label,
+    .form-input:not(:placeholder-shown) + .field-label,
+    .form-input:valid + .field-label {
+        bottom: 26px;
+        font-size: 10px;
+    }
+    
+    .submit-button {
+        height: 30px;
+        font-size: 14px;
+    }
+    
+    .checkbox-container {
+        font-size: 10px;
+    }
+    
+    .footer-text,
+    .login-link {
+        font-size: 9px;
+    }
+    
+    .form-footer {
+        flex-direction: column;
+        gap: 5px;
+        text-align: center;
+        margin-top: 10px;
+    }
+    
+    .login-link {
+        width: 100%;
+        height: 26px;
+        min-height: 26px;
+        padding: 3px 6px;
+    }
+    
+    .close-button {
+        width: 30px;
+        height: 24px;
+        right: 12px;
+        top: 6px;
+    }
+    
+    .close-icon {
+        width: 20px;
+        height: 2.5px;
+    }
+    
+    .close-icon::after {
+        width: 20px;
+        height: 2.5px;
+    }
+    
+    .input-icon {
+        right: 8px;
+    }
+    
+    .email-icon {
+        width: 12px;
+        height: 8px;
+    }
+    
+    .password-icon {
+        width: 8px;
+        height: 9px;
+    }
+    
+    .name-icon {
+        width: 9px;
+        height: 8px;
+    }
+}
+
+/* Extra Small Devices (240px and below) */
+@media (max-width: 240px) {
+    .signup-form-card {
+        width: 100%;
+        max-width: 240px;
+        min-height: 320px;
+        padding: 12px 15px 18px 15px;
+    }
+    
+    .welcome-title {
+        font-size: 14px;
+        top: 20px;
+    }
+    
+    .form-title {
+        font-size: 13px;
+    }
+    
+    .form-input {
+        font-size: 12px;
+        height: 26px;
+        padding: 0 25px 4px 10px;
+    }
+    
+    .input-container {
+        height: 26px;
+    }
+    
+    .field-label {
+        font-size: 12px;
+        left: 10px;
+    }
+    
+    .form-input:focus + .field-label,
+    .form-input:not(:placeholder-shown) + .field-label,
+    .form-input:valid + .field-label {
+        bottom: 24px;
+        font-size: 9px;
+    }
+    
+    .submit-button {
+        height: 28px;
+        font-size: 13px;
+    }
+    
+    .checkbox-container {
+        font-size: 9px;
+    }
+    
+    .footer-text,
+    .login-link {
+        font-size: 8px;
+    }
+    
+    .login-link {
+        height: 24px;
+        min-height: 24px;
+        padding: 2px 4px;
+    }
+    
+    .close-button {
+        width: 25px;
+        height: 20px;
+        right: 10px;
+        top: 5px;
+    }
+    
+    .close-icon {
+        width: 16px;
+        height: 2px;
+    }
+    
+    .close-icon::after {
+        width: 16px;
+        height: 2px;
+    }
+}
